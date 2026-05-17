@@ -1,0 +1,56 @@
+# =====================================================================
+#  STR VIABILITY SCORE  (0 - 100)
+# =====================================================================
+#  total = location + lot + comp_rent + friability
+#  Component maxes must sum to 100.
+# =====================================================================
+
+components:
+
+  # ---- Location quality (40) : proximity to demand drivers ----------
+  location:
+    max_points: 40
+    # Full points when within `near_miles` of the top driver; decays
+    # linearly to zero at `far_miles`. Drivers are weighted in markets.yaml.
+    near_miles: 1.0
+    far_miles: 12.0
+
+  # ---- Lot quality (20) : acreage / privacy / access ----------------
+  lot:
+    max_points: 20
+    # Acreage contribution (capped).
+    acres_full_points_at: 1.0      # >= 1 acre earns the full acreage share
+    acres_share: 0.6               # 60% of lot points come from acreage
+    # Remaining 40% from a tree-cover/privacy proxy. Real satellite
+    # analysis is optional and off by default (no API in v1); when the
+    # proxy is unavailable every parcel gets the neutral fraction below.
+    privacy_neutral_fraction: 0.5
+
+  # ---- Comp rent strength (25) : nearby Airbnb/VRBO economics -------
+  comp_rent:
+    max_points: 25
+    comp_radius_miles: 1.0
+    min_comps_for_full_confidence: 5
+    # Annual revenue (ADR * 365 * occupancy) mapped onto points.
+    revenue_floor: 15000           # <= floor  -> 0 pts
+    revenue_ceiling: 70000         # >= ceiling -> full pts
+    default_occupancy: 0.55        # used when a listing has no occupancy proxy
+
+  # ---- Acquisition friability (15) : seller flexibility ------------
+  friability:
+    max_points: 15
+    # Longer tenure = more equity / more motivation.
+    tenure_years_full_points_at: 25
+    tenure_share: 0.5
+    # Greater absentee distance = more likely to sell.
+    absentee_miles_full_points_at: 500
+    absentee_share: 0.3
+    # No recent refinance signal = cleaner equity. (1.0 if no refi flag.)
+    no_refi_share: 0.2
+
+# Candidates below this score are still stored but flagged low-priority
+# in the UI.
+review_threshold: 45
+
+# Top-N per market carried into the ranked list / outreach funnel.
+top_n_per_market: 50

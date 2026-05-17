@@ -1,0 +1,64 @@
+# =====================================================================
+#  BUY-BOX FILTERS
+# =====================================================================
+#  A parcel becomes a candidate only if ALL of these pass.
+#  Edit these numbers freely; the pipeline reads them at run time.
+# =====================================================================
+
+# 1. Property type ----------------------------------------------------
+allowed_property_types:
+  - single_family
+  - cabin
+  - townhouse
+# Substrings (lower-cased) used to map raw county "use codes" / labels
+# onto the allowed types above.
+property_type_keywords:
+  single_family: ["single family", "sfr", "single-family", "residential", "res 1"]
+  cabin:         ["cabin", "recreational residence", "rec res", "seasonal"]
+  townhouse:     ["townhouse", "townhome", "condo", "patio home"]
+
+# 2. Improvement size (sqft) -----------------------------------------
+min_sqft_default: 1200
+# Markets flagged `cabin_market: true` in markets.yaml use this lower floor.
+min_sqft_cabin: 800
+
+# 3. Bedrooms ---------------------------------------------------------
+min_bedrooms: 2
+
+# 4. Absentee owner ---------------------------------------------------
+# Pass if mailing address != situs address, OR mailing state != AZ.
+require_absentee: true
+out_of_state_always_qualifies: true
+property_state: "AZ"
+
+# 5. Length of current ownership -------------------------------------
+min_years_owned: 10
+
+# 6. Not currently listed for sale -----------------------------------
+exclude_if_listed: true            # matched against Zillow/Realtor scrapes
+
+# 7. Not an active short-term rental ---------------------------------
+exclude_if_active_str: true        # matched against Airbnb/VRBO scrapes
+str_match_radius_miles: 0.15       # how close an STR listing must be to count as "this property"
+
+# 8. Entity / title cleanliness --------------------------------------
+# Owner-name substrings that DISQUALIFY (messy transfers).
+excluded_owner_keywords:
+  - "bank"
+  - "n.a."
+  - "fannie mae"
+  - "freddie mac"
+  - "hud"
+  - "u.s.a."
+  - "state of arizona"
+  - "county of"
+  - "city of"
+  - "department of"
+  - "estate of"
+# Trust handling: a trust is allowed ONLY if it looks like a single-grantor
+# revocable/family trust. Multi-trustee / institutional trusts are excluded.
+allow_single_grantor_trust: true
+trust_keywords: ["trust", "trustee", "tr ", " tr"]
+messy_trust_keywords: ["co-trustee", "cotrustee", "trustees", "& trustee"]
+# LLCs are explicitly fine.
+allow_llc: true

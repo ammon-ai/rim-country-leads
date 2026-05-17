@@ -1,0 +1,77 @@
+# =====================================================================
+#  TARGET MARKETS  --  AZ Rim Country
+# =====================================================================
+#  Every zip code, bounding box, and coordinate below is an APPROX
+#  starting guess. They are NOT authoritative.
+#
+#  Run:  python -m src.cli verify
+#  on the Mac (where the network is open). That command checks USPS
+#  and county GIS, then rewrites this file with verified values and
+#  flips `verified: true`. The pipeline WARNS loudly if it runs while
+#  verified is still false.
+# =====================================================================
+
+verified: false
+verified_at: null
+
+markets:
+
+  forest_lakes:
+    name: Forest Lakes
+    county: Coconino
+    state: AZ
+    zips: ["85931"]                       # unverified
+    bbox: { min_lat: 34.420, max_lat: 34.500, min_lon: -111.010, max_lon: -110.890 }  # approx
+    cabin_market: true                    # lower sqft floor (see filters.yaml)
+    demand_drivers:
+      - { name: "Black Canyon Lake",        lat: 34.4020, lon: -110.7080, weight: 1.0 }
+      - { name: "Mogollon Rim Viewpoint",   lat: 34.5000, lon: -110.9500, weight: 0.9 }
+      - { name: "OHV Trail Network",        lat: 34.4600, lon: -110.9500, weight: 0.7 }
+
+  whispering_pines:
+    name: Whispering Pines
+    county: Gila
+    state: AZ
+    zips: ["85541"]                       # unverified - unincorporated, Payson-area zip
+    bbox: { min_lat: 34.290, max_lat: 34.360, min_lon: -111.230, max_lon: -111.150 }  # approx
+    cabin_market: true
+    demand_drivers:
+      - { name: "Tonto Creek",              lat: 34.3300, lon: -111.1000, weight: 1.0 }
+      - { name: "Tonto Creek Fish Hatchery",lat: 34.3520, lon: -111.1010, weight: 0.8 }
+      - { name: "Mogollon Rim",             lat: 34.4000, lon: -111.1500, weight: 0.8 }
+
+  munds_park:
+    name: Munds Park
+    county: Coconino
+    state: AZ
+    zips: ["86017"]                       # unverified
+    bbox: { min_lat: 34.910, max_lat: 34.970, min_lon: -111.680, max_lon: -111.600 }  # approx
+    cabin_market: false
+    demand_drivers:
+      - { name: "Pinewood Country Club",    lat: 34.9400, lon: -111.6400, weight: 1.0 }
+      - { name: "I-17 Munds Park Exit",     lat: 34.9420, lon: -111.6380, weight: 0.7 }
+      - { name: "Flagstaff",                lat: 35.1980, lon: -111.6510, weight: 0.8 }
+
+  kachina_village:
+    name: Kachina Village
+    county: Coconino
+    state: AZ
+    zips: ["86001", "86005"]              # unverified
+    bbox: { min_lat: 35.070, max_lat: 35.130, min_lon: -111.720, max_lon: -111.650 }  # approx
+    cabin_market: false
+    demand_drivers:
+      - { name: "Arizona Snowbowl",         lat: 35.3310, lon: -111.7100, weight: 1.0 }
+      - { name: "NAU / Flagstaff",          lat: 35.1810, lon: -111.6540, weight: 0.9 }
+      - { name: "Oak Creek Canyon",         lat: 34.9900, lon: -111.7400, weight: 0.8 }
+
+  pine_strawberry:
+    name: Pine / Strawberry
+    county: Gila
+    state: AZ
+    zips: ["85544"]                       # unverified - covers both communities
+    bbox: { min_lat: 34.360, max_lat: 34.430, min_lon: -111.520, max_lon: -111.430 }  # approx
+    cabin_market: false
+    demand_drivers:
+      - { name: "Pine Creek",               lat: 34.3850, lon: -111.4550, weight: 1.0 }
+      - { name: "Tonto National Forest",    lat: 34.4000, lon: -111.4800, weight: 0.8 }
+      - { name: "Payson",                   lat: 34.2300, lon: -111.3250, weight: 0.7 }

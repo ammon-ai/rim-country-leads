@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# Secrets
+.env
+
+# Data (raw scrapes, db, generated letters are local-only)
+data/raw/*
+!data/raw/.gitkeep
+data/leads.db
+data/leads.db-*
+data/outreach/*
+!data/outreach/.gitkeep
+
+# Logs
+logs/*
+!logs/.gitkeep
+
+# OS
+.DS_Store
