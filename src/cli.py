@@ -1,4 +1,4 @@
-"""Single command surface:  python -m src.cli <command>
+"""Single command surface:  uv run python -m src.cli <command>
 
   verify     confirm zips/boundaries (run this once on the Mac first)
   refresh    full pull -> filter -> score -> rank across all 5 markets

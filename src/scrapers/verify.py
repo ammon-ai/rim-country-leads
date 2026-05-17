@@ -137,7 +137,7 @@ def verify_all() -> dict:
 
     path = CONFIG_DIR / "markets.yaml"
     header = (
-        "# AUTO-UPDATED by `python -m src.cli verify`.\n"
+        "# AUTO-UPDATED by `uv run python -m src.cli verify`.\n"
         "# Zips/bbox below were derived from county GIS + a public ZIP\n"
         "# authority. `verified: false` means at least one market could\n"
         "# not be confirmed -- check the verify summary before a real run.\n\n"

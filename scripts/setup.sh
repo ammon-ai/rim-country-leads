@@ -30,8 +30,8 @@ cat <<'NEXT'
 Setup complete. Next steps:
 
   1. Edit  .env            (API key + your contact info)
-  2. Run   python -m src.cli verify     (confirms zips/boundaries — do this first)
-  3. Run   ./scripts/refresh.sh         (full pull / filter / score)
-  4. Run   streamlit run src/ui/app.py  (review candidates)
+  2. Run   uv run python -m src.cli verify      (confirms zips/boundaries — do this first)
+  3. Run   ./scripts/refresh.sh                 (full pull / filter / score)
+  4. Run   uv run streamlit run src/ui/app.py   (review candidates)
 
 NEXT

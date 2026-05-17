@@ -1,7 +1,7 @@
 """Gila County parcel/assessor data (Whispering Pines, Pine/Strawberry).
 
 Same ArcGIS strategy as Coconino. Gila's GIS is less polished; expect
-field-name drift and run `python -m src.cli verify` to re-confirm the
+field-name drift and run `uv run python -m src.cli verify` to re-confirm the
 layer. Override with env var GILA_PARCEL_LAYER if discovery misses.
 """
 from __future__ import annotations
@@ -92,7 +92,7 @@ class GilaScraper(Scraper):
         if not layer:
             raise RuntimeError(
                 "Gila parcel ArcGIS layer not found. Run "
-                "`python -m src.cli verify` on the Mac, or set "
+                "`uv run python -m src.cli verify` on the Mac, or set "
                 "GILA_PARCEL_LAYER in .env.")
         zips = market.get("zips", [])
         zip_clause = " OR ".join(

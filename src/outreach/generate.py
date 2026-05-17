@@ -1,7 +1,7 @@
 """Generate (and optionally mail) outreach letters.
 
-  python -m src.outreach.generate            # draft + build PDF (print mode)
-  python -m src.outreach.generate --send     # ALSO mail via Lob (needs key)
+  uv run python -m src.outreach.generate         # draft + build PDF (print mode)
+  uv run python -m src.outreach.generate --send  # ALSO mail via Lob (needs key)
 
 Safe by default: it draws ONLY candidates the owner marked 'outreach' in
 the UI, drafting calls Claude (a paid API) so it asks for confirmation

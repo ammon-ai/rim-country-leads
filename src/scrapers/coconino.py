@@ -6,7 +6,7 @@ anti-bot). The layer URL is resolved in this order:
   1. env var COCONINO_PARCEL_LAYER
   2. cached discovery from a previous run
   3. live discovery against the county ArcGIS REST roots
-`python -m src.cli verify` re-runs discovery and prints what it found so
+`uv run python -m src.cli verify` re-runs discovery and prints what it found so
 the owner can confirm it on the open network of his Mac.
 """
 from __future__ import annotations
@@ -99,7 +99,7 @@ class CoconinoScraper(Scraper):
         if not layer:
             raise RuntimeError(
                 "Coconino parcel ArcGIS layer not found. Run "
-                "`python -m src.cli verify` on the Mac, or set "
+                "`uv run python -m src.cli verify` on the Mac, or set "
                 "COCONINO_PARCEL_LAYER in .env.")
         zips = market.get("zips", [])
         zip_clause = " OR ".join(

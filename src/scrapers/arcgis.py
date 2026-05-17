@@ -4,7 +4,7 @@ Arizona counties publish parcel/assessor data as public ArcGIS Feature
 layers. That is the most stable public path (stable JSON, attribute
 queries, no anti-bot), so the county scrapers query those layers rather
 than scraping HTML. Endpoint URLs and field names differ per county and
-DO drift -- `python -m src.cli verify` re-confirms them, and they can be
+DO drift -- `uv run python -m src.cli verify` re-confirms them, and they can be
 overridden via env vars (see each county module).
 """
 from __future__ import annotations

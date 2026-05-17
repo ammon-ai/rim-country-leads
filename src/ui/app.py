@@ -1,4 +1,4 @@
-"""Review dashboard.  Launch:  streamlit run src/ui/app.py
+"""Review dashboard.  Launch:  uv run streamlit run src/ui/app.py
 
 One tab per market. Each card shows the parcel, owner, score breakdown
 and comp ADR, with Outreach / Skip / Hold / Note actions. Skip persists
@@ -57,7 +57,8 @@ st.title("AZ Rim Country — Off-Market STR Candidates")
 
 mkts = markets()["markets"]
 if not markets().get("verified"):
-    st.warning("markets.yaml is UNVERIFIED — run `python -m src.cli verify` "
+    st.warning("markets.yaml is UNVERIFIED — run "
+               "`uv run python -m src.cli verify` "
                "for trustworthy zips/boundaries.")
 
 tabs = st.tabs([m["name"] for m in mkts.values()])

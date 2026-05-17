@@ -54,7 +54,7 @@ This command checks them against county GIS and a public ZIP database
 and rewrites the config with the real values:
 
 ```bash
-python -m src.cli verify
+uv run python -m src.cli verify
 ```
 
 If it prints `verified`, you're good. If a market says `unverified`,
@@ -85,7 +85,7 @@ Re-running is safe; it updates in place, no duplicates.
 ## Step 3 — review candidates
 
 ```bash
-streamlit run src/ui/app.py
+uv run streamlit run src/ui/app.py
 ```
 
 Opens `http://localhost:8501`. One tab per market. Each candidate shows
@@ -103,7 +103,7 @@ Airbnb nightly rate. Buttons:
 ## Step 4 — generate letters
 
 ```bash
-python -m src.outreach.generate
+uv run python -m src.outreach.generate
 ```
 
 It lists who you marked, asks you to confirm (Claude drafting is a paid
@@ -112,7 +112,7 @@ API call), then writes one PDF with a personal letter per owner to
 automatically.
 
 Later, if you set up Lob for automatic mailing, add `LOB_API_KEY` to
-`.env` and run `python -m src.outreach.generate --send` — it asks for a
+`.env` and run `uv run python -m src.outreach.generate --send` — it asks for a
 second explicit confirmation before spending money.
 
 ---
